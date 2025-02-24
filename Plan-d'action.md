@@ -185,6 +185,23 @@ Un planning flexible et précis, ajusté en continu selon les réunions avec le 
 **Objectif : Concevoir la solution techniquement et établir des bases solides pour le développement.**  
 **Durée : 3 à 4 semaines**
 
+1. Problèmes avec Firestore et les Données Médicales
+Firestore est un service cloud de Google, ce qui pose plusieurs problèmes pour les données de santé :
+
+Stockage sur des serveurs Google : Même si les données sont chiffrées, elles restent sur l'infrastructure de Google, ce qui pose un problème RGPD si les serveurs sont hors Europe.
+Pas conçu pour être un HDS (Hébergeur de Données de Santé) : En France, par exemple, les données médicales doivent être hébergées chez un fournisseur certifié HDS.
+Accès et permissions : Firestore permet de gérer les permissions via Firebase Authentication, mais cela reste moins sécurisé qu’une base de données chiffrée et auto-hébergée.
+
+Option 1 : Utiliser une base de données auto-hébergée avec chiffrement (Option la plus sûre et RGPD-compliant)
+Une solution plus sécurisée serait d’auto-héberger ta base de données sur un serveur que tu contrôles.
+
+🔹 PostgreSQL + Chiffrement
+PostgreSQL propose du chiffrement au repos et des extensions comme pgcrypto pour chiffrer les données sensibles.
+Tu peux l’héberger sur un serveur en Europe, ce qui est un gros point pour le RGPD.
+Sécurisation avec OAuth2 pour gérer les accès.
+
+Solution recommandée : Héberger PostgreSQL sur un serveur OVH ou Scaleway (tous deux RGPD-friendly et avec certification HDS pour les données médicales).
+
 1. **Comparaison des technologies**  
    - Étudier les outils et frameworks potentiels :  
      - Bases de données, langages de programmation, outils de sauvegarde, etc.  
