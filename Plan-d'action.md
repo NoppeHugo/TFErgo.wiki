@@ -202,6 +202,65 @@ Sécurisation avec OAuth2 pour gérer les accès.
 
 Solution recommandée : Héberger PostgreSQL sur un serveur OVH ou Scaleway (tous deux RGPD-friendly et avec certification HDS pour les données médicales).
 
+1. Architecture Sécurisée et Conforme au RGPD
+Afin de garantir une infrastructure robuste et respectueuse des réglementations, j’ai identifié les éléments essentiels suivants :
+
+Base de données auto-hébergée en Europe
+→ Utilisation d’une base de données sécurisée telle que PostgreSQL ou MongoDB, hébergée sur un serveur européen (ex : OVH, Scaleway, Hetzner).
+
+Chiffrement des données sensibles
+→ Mise en place d’un chiffrement des données au repos (ex : AES-256) ainsi que d’un chiffrement des communications entre le serveur et les clients via TLS.
+
+Authentification forte et contrôle des accès
+→ Intégration d’un système de gestion des accès via des protocoles éprouvés comme OAuth2 ou OpenID Connect. L’utilisation d’un outil tel que Keycloak permettrait de gérer efficacement les autorisations et l’authentification des utilisateurs.
+
+Sauvegardes sécurisées et récupération des données
+→ Mise en place de sauvegardes automatiques des données sur un serveur distinct, avec chiffrement des backups, afin d’éviter toute perte en cas de panne ou de cyberattaque.
+
+Hébergement certifié HDS si nécessaire
+→ Pour une conformité totale aux exigences de stockage des données médicales en Europe, notamment en France, il peut être nécessaire d’opter pour un hébergement certifié HDS (Hébergeur de Données de Santé).
+
+2. Choix de l’Hébergement
+En fonction des besoins et des contraintes de l’application, deux options principales ont été envisagées :
+
+Option 1 : Serveur VPS en Europe (OVH, Scaleway, Hetzner)
+Cette solution consiste à auto-héberger la base de données sur un serveur VPS situé en Europe, garantissant ainsi un meilleur contrôle des données et une conformité aux réglementations RGPD.
+
+ Avantages :
+
+Contrôle total des données et de l’infrastructure.
+Conformité RGPD assurée (stockage en Europe).
+Coût modéré (entre 5 et 20€/mois selon le fournisseur et la puissance du serveur).
+ Inconvénients :
+
+Nécessite une gestion technique de l’infrastructure (maintenance, sécurité, mises à jour).
+Responsabilité sur l’implémentation du chiffrement et de la sauvegarde des données.
+Plan d’implémentation :
+
+Sélectionner un VPS hébergé en France ou en Europe (OVH, Scaleway, Hetzner).
+Installer PostgreSQL et configurer le chiffrement des données via pgcrypto.
+Mettre en place un serveur d’authentification sécurisé (Keycloak ou Firebase Authentication).
+Automatiser les backups et la journalisation pour garantir la récupération des données en cas d’incident.
+Option 2 : Hébergeur Spécialisé en Données Médicales (HDS)
+Pour garantir une conformité totale aux réglementations en matière de données de santé, il est possible d’utiliser un hébergement certifié HDS (Hébergeur de Données de Santé). Cette solution est particulièrement recommandée si l’application doit être déployée auprès de professionnels de santé (cliniques, hôpitaux, cabinets médicaux).
+
+ Avantages :
+
+Conformité totale avec le RGPD et la réglementation médicale.
+Gestion simplifiée de la sécurité et du chiffrement.
+Hébergement fiable et sécurisé, certifié pour le stockage des données médicales.
+ Inconvénients :
+
+Coût plus élevé (50-100€/mois en moyenne).
+Moins de flexibilité par rapport à un hébergement VPS auto-géré.
+Exemples d’hébergeurs certifiés HDS :
+
+OVH Cloud Santé – Service d’hébergement médical en conformité avec la réglementation.
+Scaleway Health – Infrastructure cloud sécurisée pour les données de santé.
+Chino.io – API clé en main pour stocker et gérer des données médicales en toute conformité.
+
+
+
 1. **Comparaison des technologies**  
    - Étudier les outils et frameworks potentiels :  
      - Bases de données, langages de programmation, outils de sauvegarde, etc.  
