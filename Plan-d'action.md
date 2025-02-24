@@ -259,7 +259,17 @@ OVH Cloud Santé – Service d’hébergement médical en conformité avec la r�
 Scaleway Health – Infrastructure cloud sécurisée pour les données de santé.
 Chino.io – API clé en main pour stocker et gérer des données médicales en toute conformité.
 
+3. Choix Final pour le Projet
+Après analyse des différentes options, la solution retenue est la suivante :
 
+À court terme (pendant le développement et la phase de test) : utilisation d’un serveur VPS en Europe (ex : OVH, Scaleway, Hetzner) avec PostgreSQL auto-hébergé. Cette solution permet de garantir la conformité RGPD tout en gardant un contrôle total sur les données, sans coût excessif (environ 5 à 20€/mois).
+À moyen et long terme (déploiement réel et utilisation par les professionnels) : si l’application est adoptée par des structures médicales, migration vers un hébergement HDS afin d’assurer une sécurité et une conformité maximales pour le stockage des données de santé.
+ Avantages de cette approche :
+ Solution économique pendant le développement.
+ Contrôle total sur les données et respect du RGPD.
+ Possibilité d’évoluer facilement vers un hébergement certifié HDS en cas de besoin.
+
+Ainsi, le choix d’un VPS en Europe avec PostgreSQL constitue la meilleure solution à court terme, offrant un bon compromis entre coût, sécurité et flexibilité, tout en préparant une éventuelle transition vers une infrastructure certifiée pour les données de santé à l’avenir.
 
 1. **Comparaison des technologies**  
    - Étudier les outils et frameworks potentiels :  
