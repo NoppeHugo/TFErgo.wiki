@@ -12,7 +12,7 @@ Accès et permissions : Firestore permet de gérer les permissions via Firebase 
 Option 1 : Utiliser une base de données auto-hébergée avec chiffrement (Option la plus sûre et RGPD-compliant)
 Une solution plus sécurisée serait d’auto-héberger ta base de données sur un serveur que tu contrôles.
 
-🔹 PostgreSQL + Chiffrement
+- PostgreSQL + Chiffrement
 PostgreSQL propose du chiffrement au repos et des extensions comme pgcrypto pour chiffrer les données sensibles.
 Tu peux l’héberger sur un serveur en Europe, ce qui est un gros point pour le RGPD.
 Sécurisation avec OAuth2 pour gérer les accès.
@@ -87,6 +87,97 @@ Après analyse des différentes options, la solution retenue est la suivante :
  Possibilité d’évoluer facilement vers un hébergement certifié HDS en cas de besoin.
 
 Ainsi, le choix d’un VPS en Europe avec PostgreSQL constitue la meilleure solution à court terme, offrant un bon compromis entre coût, sécurité et flexibilité, tout en préparant une éventuelle transition vers une infrastructure certifiée pour les données de santé à l’avenir.
+
+# - Justification du Choix de PostgreSQL pour Ergogo
+
+Dans le cadre du développement de mon application **Ergogo**, plusieurs technologies de bases de données ont été envisagées. Après une **analyse approfondie des besoins fonctionnels, des exigences de conformité et des critères de performance**, j’ai choisi **PostgreSQL** comme solution de gestion des données.  
+
+---
+
+## 1 Besoins et Contraintes du Projet
+Le choix d’une base de données repose sur plusieurs critères liés aux **besoins métier et techniques** :  
+
+- **Relationnel et structuré** : Ergogo manipule des données médicales hautement relationnelles, notamment :  
+  - Un patient peut être suivi par plusieurs ergothérapeutes.  
+  - Un patient a plusieurs objectifs thérapeutiques, eux-mêmes divisés en objectifs à long et court terme.  
+  - Les activités sont liées aux objectifs et aux patients, avec des relations Many-to-Many.  
+  - Chaque intervention doit être suivie et historisée (suivi des modifications d’objectifs, comptes rendus, documents liés, etc.).  
+
+- **Conformité et sécurité** : Les données étant sensibles (dossiers médicaux, informations patients, comptes rendus d’intervention), il est impératif d’assurer la conformité RGPD et la sécurité des accès.  
+
+- **Évolutivité et pérennité** : La base de données doit être évolutive pour intégrer de futures fonctionnalités (ajout de nouvelles analyses, gestion avancée des patients).  
+
+- **Intégration avec l’application React** : La base doit être compatible avec un backend Node.js et un ORM moderne comme Prisma ou Sequelize.  
+
+---
+
+## 2 Comparaison des Solutions Disponibles
+Trois solutions ont été comparées : PostgreSQL, MongoDB et Firebase Firestore.  
+
+### - PostgreSQL (Relationnel)
+- Gestion avancée des relations entre tables (clés étrangères, contraintes d’intégrité).  
+- Requêtes SQL complexes possibles (filtrage avancé, jointures performantes).  
+- Sécurité et conformité RGPD (contrôle des accès, hébergement auto-géré en Europe).  
+- Hautes performances même sur de gros volumes de données.  
+- Open-source et robuste, utilisé dans des secteurs critiques (finance, santé, entreprises tech).  
+- Configuration initiale plus complexe que Firebase.  
+
+### - MongoDB (NoSQL, Document-Oriented)
+- Flexible pour des données semi-structurées.  
+- Facile à scaler horizontalement.  
+- Moins efficace pour les relations complexes (pas de `JOIN`, besoin d’agrégations lourdes).  
+- Incohérences possibles entre documents liés.  
+- Problèmes de conformité RGPD (hébergé principalement aux USA, nécessite des solutions tierces pour encryption et stockage conforme en Europe).  
+
+### - Firebase Firestore (NoSQL, Cloud-Based)
+- Facile à utiliser et à intégrer avec React.  
+- Pas besoin de serveur dédié.  
+- Relations complexes difficiles à gérer.  
+- Requêtes limitées et coûteuses en performance.  
+- Dépendance à Google (compliance RGPD non garantie).  
+- Pas d’hébergement auto-géré.  
+
+---
+
+## 3 Justification du Choix de PostgreSQL
+PostgreSQL s’impose comme la solution idéale pour Ergogo en raison de ses caractéristiques adaptées aux besoins du projet.  
+
+### - 1. Il respecte parfaitement la structure relationnelle des données
+- Utilisation de clés étrangères (`FOREIGN KEY`) pour assurer l’intégrité des relations.  
+- Gestion des relations complexes avec des jointures optimisées (`JOIN`), ce qui évite la duplication de données.  
+- Normalisation stricte, empêchant la redondance et garantissant une meilleure cohérence.  
+
+Dans MongoDB ou Firebase, il aurait fallu dupliquer certaines données (ex: les objectifs d’un patient), ce qui complique la maintenance. PostgreSQL permet de relier facilement les patients, objectifs et activités sans doublons.  
+
+---
+
+### - 2. Il garantit la sécurité et la conformité RGPD
+- PostgreSQL peut être auto-hébergé en Europe, ce qui est un critère clé pour respecter le RGPD.  
+- Gestion avancée des rôles et des accès (`GRANT`, `REVOKE`) pour protéger les données sensibles.  
+- Chiffrement natif (TLS/SSL) et support des extensions de sécurité (pgAudit, Row-Level Security).  
+
+Avec Firebase, les données sont stockées sur les serveurs de Google, ce qui pose un problème de souveraineté des données. PostgreSQL permet un contrôle total de l’hébergement et de l’accès aux données.  
+
+---
+
+### - 3. Il offre une meilleure évolutivité et performance
+- PostgreSQL supporte les types de données avancés (`JSONB`, `hstore`), facilitant l’ajout de nouvelles fonctionnalités.  
+- Optimisation des index (`CREATE INDEX`), permettant d’accélérer les requêtes sur des millions d’enregistrements.  
+- Compatible avec les ORM modernes (Prisma, Sequelize), facilitant l’intégration avec React.  
+
+Si je dois ajouter un suivi détaillé de l’évolution des objectifs des patients, PostgreSQL peut stocker un historique structuré des modifications, alors qu’avec Firebase ou MongoDB, il aurait fallu maintenir un historique manuellement.  
+
+---
+
+## 4 Conclusion
+PostgreSQL est le meilleur choix pour Ergogo car il :  
+- Gère les relations complexes sans duplication de données.  
+- Respecte les normes de sécurité et de conformité (RGPD, protection des données médicales).  
+- Offre des performances optimales même avec de grands volumes de données.  
+- S’intègre parfaitement avec le backend (Node.js, Prisma) et le frontend React.  
+
+Ce choix garantit une application stable, évolutive et conforme aux exigences du projet Ergogo.
+
 
 1. **Comparaison des technologies**  
    - Étudier les outils et frameworks potentiels :  
